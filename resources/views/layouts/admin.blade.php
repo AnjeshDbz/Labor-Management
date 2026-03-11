@@ -8,8 +8,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Labor Management System | Dashboard</title>
 
-    <!-- Google Font: Source Sans Pro -->
+    <!-- Google Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Open+Sans:wght@300;400;700&family=Inter:wght@300;400;700&family=Poppins:wght@300;400;700&display=swap">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Theme style (AdminLTE) -->
@@ -23,7 +24,7 @@
         }
 
         body {
-            font-family: '{{ $theme->font_family }}', sans-serif !improtant;
+            font-family: '{{ $theme->font_family }}', sans-serif !important;
         }
 
         @if($theme->font_size == 'small')
@@ -75,7 +76,7 @@
     <!-- /.navbar -->
 
     <!-- Main Sidebar Container -->
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <aside class="main-sidebar sidebar-{{ $theme->sidebar_color }}-primary elevation-4">
         <!-- Brand Logo -->
         <a href="{{ route('dashboard') }}" class="brand-link">
             <span class="brand-text font-weight-light">Labor Management</span>
@@ -170,6 +171,12 @@
                         <a href="{{ route('users.index') }}" class="nav-link {{ request()->is('users*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-users"></i>
                             <p>User Management</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('theme.index') }}" class="nav-link {{ request()->is('theme-settings*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-palette"></i>
+                            <p>Theme Settings</p>
                         </a>
                     </li>
                     @endif
