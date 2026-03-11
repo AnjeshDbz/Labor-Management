@@ -97,10 +97,10 @@
                                     <span class="text-muted">No Receipt</span>
                                 @endif
                             </td>
-                            <td>
+                            <td class="d-flex">
                                 @if(Auth::user()->isAdmin())
-                                <a href="{{ route('expenses.edit', $expense->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
-                                <form action="{{ route('expenses.destroy', $expense->id) }}" method="POST" style="display:inline-block;">
+                                <a href="{{ route('expenses.edit', $expense->id) }}" class="btn btn-warning btn-xs mr-1"><i class="fas fa-edit"></i></a>
+                                <form action="{{ route('expenses.destroy', $expense->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this expense?')"><i class="fas fa-trash"></i></button>

@@ -13,6 +13,7 @@ use App\Http\Controllers\SalaryController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -63,5 +64,9 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:admin'])->group(function () {
             Route::patch('/users/{user}/toggle-status', [UserController::class , 'toggleStatus'])->name('users.toggle_status');
             Route::resource('users', UserController::class);
+
+            // Theme Settings
+            Route::get('/theme-settings', [ThemeController::class , 'index'])->name('theme.index');
+            Route::post('/theme-settings', [ThemeController::class , 'update'])->name('theme.update');
         }
         );    });

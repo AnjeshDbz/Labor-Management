@@ -43,11 +43,11 @@
                                 </span>
                             </td>
                             <td>
-                                <div class="btn-group">
-                                    <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
+                                <div class="d-flex">
+                                    <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning btn-xs mr-1"><i class="fas fa-edit"></i></a>
                                     
                                     @if($user->id !== Auth::id())
-                                    <form action="{{ route('users.toggle_status', $user->id) }}" method="POST" style="display:inline-block;">
+                                    <form action="{{ route('users.toggle_status', $user->id) }}" method="POST" class="mr-1">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn btn-{{ $user->status ? 'secondary' : 'success' }} btn-xs" title="{{ $user->status ? 'Deactivate' : 'Activate' }}">
@@ -55,7 +55,7 @@
                                         </button>
                                     </form>
 
-                                    <form action="{{ route('users.destroy', $user->id) }}" method="POST" style="display:inline-block;">
+                                    <form action="{{ route('users.destroy', $user->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this user?')"><i class="fas fa-trash"></i></button>

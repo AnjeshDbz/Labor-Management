@@ -1,3 +1,6 @@
+@php
+    $theme = \App\Models\ThemeSetting::first() ?? new \App\Models\ThemeSetting();
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,9 +17,33 @@
     <!-- overlayScrollbars -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.1/css/OverlayScrollbars.min.css">
     
+    <style>
+        :root {
+            --primary-color: {{ $theme->primary_color }};
+        }
+
+        body {
+            font-family: '{{ $theme->font_family }}', sans-serif !improtant;
+        }
+
+        @if($theme->font_size == 'small')
+        body { font-size: 0.875rem; }
+        @elseif($theme->font_size == 'large')
+        body { font-size: 1.125rem; }
+        @endif
+
+        .bg-primary, .btn-primary, .card-primary:not(.card-outline)>.card-header, .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active, .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+    </style>
     @yield('styles')
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed {{ $theme->layout_mode == 'dark' ? 'dark-mode' : '' }}">
 <div class="wrapper">
 
     <!-- Navbar -->
