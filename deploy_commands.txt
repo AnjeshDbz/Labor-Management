@@ -1,0 +1,21 @@
+# Deploy Commands (Run these on Hostinger SSH)
+
+# 1. Unzip the file (replace with your filename if needed)
+unzip deploy.zip
+
+# 2. Rename .env.production to .env
+mv .env.production .env
+
+# 3. Install composer dependencies (no development tools)
+composer install --optimize-autoloader --no-dev
+
+# 4. Run database migrations
+php artisan migrate --force
+
+# 5. Link storage
+php artisan storage:link
+
+# 6. Optimize the application
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache

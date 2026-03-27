@@ -22,50 +22,52 @@
         <form action="{{ route('attendance.bulk') }}" method="POST">
             @csrf
             <input type="hidden" name="date" value="{{ $date }}">
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>Labour Name</th>
-                        <th>Category</th>
-                        <th>Attendance</th>
-                        <th style="width: 150px;">OT (Hours)</th>
-                        <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($labours as $index => $labour)
-                    @php
-                        $attendance = $labour->attendances->first();
-                        $status = $attendance ? $attendance->status : 'Present';
-                    @endphp
-                    <tr>
-                        <td>{{ $labour->name }}</td>
-                        <td><span class="badge badge-primary">{{ $labour->category->name ?? 'N/A' }}</span></td>
-                        <td>
-                            <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                <label class="btn btn-outline-success btn-sm {{ $status == 'Present' ? 'active' : '' }}">
-                                    <input type="radio" name="attendance[{{ $index }}][status]" value="Present" {{ $status == 'Present' ? 'checked' : '' }} onchange="markAttendance({{ $labour->id }}, 'Present')"> P
-                                </label>
-                                <label class="btn btn-outline-danger btn-sm {{ $status == 'Absent' ? 'active' : '' }}">
-                                    <input type="radio" name="attendance[{{ $index }}][status]" value="Absent" {{ $status == 'Absent' ? 'checked' : '' }} onchange="markAttendance({{ $labour->id }}, 'Absent')"> A
-                                </label>
-                            </div>
-                            <input type="hidden" name="attendance[{{ $index }}][labour_id]" value="{{ $labour->id }}">
-                        </td>
-                        <td>
-                            <input type="number" step="0.5" name="attendance[{{ $index }}][overtime_hours]" class="form-control form-control-sm ot-input" data-labour-id="{{ $labour->id }}" value="{{ $attendance ? $attendance->overtime_hours : 0 }}" min="0" max="24" onchange="markAttendance({{ $labour->id }}, null)">
-                        </td>
-                        <td>
-                            <input type="text" name="attendance[{{ $index }}][remarks]" class="form-control form-control-sm" value="{{ $attendance ? $attendance->remarks : '' }}" placeholder="Optional remarks">
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="4" class="text-center">No labours found.</td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Labour Name</th>
+                            <th>Category</th>
+                            <th>Attendance</th>
+                            <th style="width: 150px;">OT (Hours)</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($labours as $index => $labour)
+                        @php
+                            $attendance = $labour->attendances->first();
+                            $status = $attendance ? $attendance->status : 'Present';
+                        @endphp
+                        <tr>
+                            <td>{{ $labour->name }}</td>
+                            <td><span class="badge badge-primary">{{ $labour->category->name ?? 'N/A' }}</span></td>
+                            <td>
+                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                    <label class="btn btn-outline-success btn-sm {{ $status == 'Present' ? 'active' : '' }}">
+                                        <input type="radio" name="attendance[{{ $index }}][status]" value="Present" {{ $status == 'Present' ? 'checked' : '' }} onchange="markAttendance({{ $labour->id }}, 'Present')"> P
+                                    </label>
+                                    <label class="btn btn-outline-danger btn-sm {{ $status == 'Absent' ? 'active' : '' }}">
+                                        <input type="radio" name="attendance[{{ $index }}][status]" value="Absent" {{ $status == 'Absent' ? 'checked' : '' }} onchange="markAttendance({{ $labour->id }}, 'Absent')"> A
+                                    </label>
+                                </div>
+                                <input type="hidden" name="attendance[{{ $index }}][labour_id]" value="{{ $labour->id }}">
+                            </td>
+                            <td>
+                                <input type="number" step="0.5" name="attendance[{{ $index }}][overtime_hours]" class="form-control form-control-sm ot-input" data-labour-id="{{ $labour->id }}" value="{{ $attendance ? $attendance->overtime_hours : 0 }}" min="0" max="24" onchange="markAttendance({{ $labour->id }}, null)">
+                            </td>
+                            <td>
+                                <input type="text" name="attendance[{{ $index }}][remarks]" class="form-control form-control-sm" value="{{ $attendance ? $attendance->remarks : '' }}" placeholder="Optional remarks">
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="4" class="text-center">No labours found.</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
             @if(Auth::user()->isAdmin())
             <div class="mt-3">
                 <button type="submit" class="btn btn-success">Save All Attendance</button>

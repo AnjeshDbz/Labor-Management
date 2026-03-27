@@ -63,4 +63,20 @@ class User extends Authenticatable
     {
         return $this->role && $this->role->slug === 'supervisor';
     }
+
+    public function isCoAdmin()
+    {
+        return $this->role && $this->role->slug === 'co-admin';
+    }
+
+    /**
+     * Check if the user's role has a given permission slug.
+     */
+    public function hasPermission(string $slug): bool
+    {
+        if (!$this->role) {
+            return false;
+        }
+        return $this->role->permissions()->where('slug', $slug)->exists();
+    }
 }

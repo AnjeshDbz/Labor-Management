@@ -34,7 +34,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="aadhaar_number">Aadhaar Number</label>
-                                <input type="text" name="aadhaar_number" class="form-control @error('aadhaar_number') is-invalid @enderror" id="aadhaar_number" value="{{ old('aadhaar_number', $labour->aadhaar_number) }}" required>
+                                <input type="text" name="aadhaar_number" class="form-control @error('aadhaar_number') is-invalid @enderror" id="aadhaar_number" value="{{ old('aadhaar_number', $labour->aadhaar_number) }}">
                                 @error('aadhaar_number') <span class="invalid-feedback">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -90,7 +90,7 @@
 
                     <div class="form-group">
                         <label for="address">Address</label>
-                        <textarea name="address" class="form-control @error('address') is-invalid @enderror" id="address" rows="3" required>{{ old('address', $labour->address) }}</textarea>
+                        <textarea name="address" class="form-control @error('address') is-invalid @enderror" id="address" rows="3">{{ old('address', $labour->address) }}</textarea>
                         @error('address') <span class="invalid-feedback">{{ $message }}</span> @enderror
                     </div>
 

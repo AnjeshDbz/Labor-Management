@@ -13,35 +13,37 @@
         </div>
     </div>
     <div class="card-body">
-        <table class="table table-bordered table-striped datatable">
-            <thead>
-                <tr>
-                    <th>Labour Name</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Remarks</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($advances as $advance)
-                <tr>
-                    <td>{{ $advance->labour->name }}</td>
-                    <td>₹ {{ number_format($advance->amount, 2) }}</td>
-                    <td>{{ date('d-m-Y', strtotime($advance->date)) }}</td>
-                    <td>{{ $advance->remarks }}</td>
-                    <td>
-                        <a href="{{ route('advances.edit', $advance->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
-                        <form action="{{ route('advances.destroy', $advance->id) }}" method="POST" style="display:inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this record?')"><i class="fas fa-trash"></i></button>
-                        </form>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped datatable">
+                <thead>
+                    <tr>
+                        <th>Labour Name</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Remarks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($advances as $advance)
+                    <tr>
+                        <td>{{ $advance->labour->name }}</td>
+                        <td>₹ {{ number_format($advance->amount, 2) }}</td>
+                        <td>{{ date('d-m-Y', strtotime($advance->date)) }}</td>
+                        <td>{{ $advance->remarks }}</td>
+                        <td>
+                            <a href="{{ route('advances.edit', $advance->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
+                            <form action="{{ route('advances.destroy', $advance->id) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this record?')"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection
@@ -55,7 +57,9 @@
 <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap4.min.js"></script>
 <script>
     $(document).ready(function() {
-        $('.datatable').DataTable();
+        $('.datatable').DataTable({
+            responsive: true
+        });
     });
 </script>
 @endsection

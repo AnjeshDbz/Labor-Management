@@ -70,49 +70,51 @@
                 </div>
             </div>
             <div class="card-body">
-                <table id="expenses-table" class="table table-bordered table-striped">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Project</th>
-                            <th>Title</th>
-                            <th>Category</th>
-                            <th>Amount</th>
-                            <th>Receipt</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($expenses as $expense)
-                        <tr>
-                            <td>{{ date('d M Y', strtotime($expense->date)) }}</td>
-                            <td>{{ $expense->project->name }}</td>
-                            <td>{{ $expense->title }}</td>
-                            <td><span class="badge badge-info">{{ $expense->category }}</span></td>
-                            <td>₹ {{ number_format($expense->amount, 2) }}</td>
-                            <td>
-                                @if($expense->receipt_path)
-                                    <a href="{{ asset('storage/' . $expense->receipt_path) }}" target="_blank" class="btn btn-info btn-xs">View</a>
-                                @else
-                                    <span class="text-muted">No Receipt</span>
-                                @endif
-                            </td>
-                            <td class="d-flex">
-                                @if(Auth::user()->isAdmin())
-                                <a href="{{ route('expenses.edit', $expense->id) }}" class="btn btn-warning btn-xs mr-1"><i class="fas fa-edit"></i></a>
-                                <form action="{{ route('expenses.destroy', $expense->id) }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this expense?')"><i class="fas fa-trash"></i></button>
-                                </form>
-                                @else
-                                <span class="text-muted small">No Actions</span>
-                                @endif
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table id="expenses-table" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Project</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Receipt</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($expenses as $expense)
+                            <tr>
+                                <td>{{ date('d M Y', strtotime($expense->date)) }}</td>
+                                <td>{{ $expense->project->name }}</td>
+                                <td>{{ $expense->title }}</td>
+                                <td><span class="badge badge-info">{{ $expense->category }}</span></td>
+                                <td>₹ {{ number_format($expense->amount, 2) }}</td>
+                                <td>
+                                    @if($expense->receipt_path)
+                                        <a href="{{ asset('storage/' . $expense->receipt_path) }}" target="_blank" class="btn btn-info btn-xs">View</a>
+                                    @else
+                                        <span class="text-muted">No Receipt</span>
+                                    @endif
+                                </td>
+                                <td class="d-flex">
+                                    @if(Auth::user()->isAdmin())
+                                    <a href="{{ route('expenses.edit', $expense->id) }}" class="btn btn-warning btn-xs mr-1"><i class="fas fa-edit"></i></a>
+                                    <form action="{{ route('expenses.destroy', $expense->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this expense?')"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                    @else
+                                    <span class="text-muted small">No Actions</span>
+                                    @endif
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
                 <div class="mt-3">
                     {{ $expenses->links() }}
                 </div>
@@ -120,4 +122,17 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script>
+    $(document).ready(function() {
+        $('#expenses-table').DataTable({
+            responsive: true,
+            paging: false, // Since Laravel pagination is used
+            searching: false,
+            info: false
+        });
+    });
+</script>
 @endsection

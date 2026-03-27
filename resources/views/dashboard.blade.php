@@ -4,6 +4,7 @@
 
 @section('content')
 <div class="row">
+    @can('projects')
     <!-- Total Projects -->
     <div class="col-lg-3 col-6">
         <div class="small-box bg-info">
@@ -31,7 +32,9 @@
             <a href="{{ route('projects.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
+    @endcan
     
+    @can('labours')
     <!-- Total Labours -->
     <div class="col-lg-3 col-6">
         <div class="small-box bg-success">
@@ -45,7 +48,9 @@
             <a href="{{ route('labours.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
+    @endcan
     
+    @can('attendance')
     <!-- Present Labour Today -->
     <div class="col-lg-3 col-6">
         <div class="small-box bg-warning">
@@ -87,9 +92,55 @@
             <a href="{{ route('attendance.index') }}" class="small-box-footer">View Attendance <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
+    @endcan
+
+    @can('bills')
+    <!-- Total Bills -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-maroon">
+            <div class="inner">
+                <h3>₹ {{ number_format($stats['total_bills'] ?? 0, 2) }}</h3>
+                <p>Total Bill Record</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            <a href="{{ route('bills.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Pending Bills -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-fuchsia">
+            <div class="inner">
+                <h3>₹ {{ number_format($stats['pending_bills'] ?? 0, 2) }}</h3>
+                <p>Total Pending Bill</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <a href="{{ route('bills.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Total TDS Cut -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-blue">
+            <div class="inner">
+                <h3 class="text-white">₹ {{ number_format($stats['total_tds'] ?? 0, 2) }}</h3>
+                <p class="text-white">Total TDS (1%) Cut</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-cut"></i>
+            </div>
+            <a href="{{ route('bills.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    @endcan
 </div>
 
 <div class="row">
+    @can('projects')
     <div class="col-md-12">
         <!-- Project/Site Overview -->
         <div class="card card-outline card-primary shadow-sm">
@@ -97,45 +148,49 @@
                 <h3 class="card-title"><i class="fas fa-map-marker-alt mr-1"></i> Project / Site Overview</h3>
             </div>
             <div class="card-body p-0">
-                <table class="table table-sm table-striped">
-                    <thead>
-                        <tr>
-                            <th>Project Name</th>
-                            <th>Location</th>
-                            <th>Status</th>
-                            <th class="text-center">Labours Allocated</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($project_stats ?? [] as $project)
-                        <tr>
-                            <td>{{ $project->name }}</td>
-                            <td>{{ $project->location }}</td>
-                            <td>
-                                <span class="badge badge-{{ $project->status == 'Active' ? 'success' : ($project->status == 'Completed' ? 'info' : 'warning') }}">
-                                    {{ $project->status }}
-                                </span>
-                            </td>
-                            <td class="text-center">
-                                <span class="badge badge-pill badge-dark">{{ $project->labours_count }}</span>
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="4" class="text-center">No projects found.</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th class="text-center">Labours Allocated</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($project_stats ?? [] as $project)
+                            <tr>
+                                <td>{{ $project->name }}</td>
+                                <td>{{ $project->location }}</td>
+                                <td>
+                                    <span class="badge badge-{{ $project->status == 'Active' ? 'success' : ($project->status == 'Completed' ? 'info' : 'warning') }}">
+                                        {{ $project->status }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-pill badge-dark">{{ $project->labours_count }}</span>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="4" class="text-center">No projects found.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
             <div class="card-footer text-right">
                 <a href="{{ route('projects.index') }}" class="btn btn-xs btn-primary">View All Projects</a>
             </div>
         </div>
     </div>
+    @endcan
 </div>
 
 <div class="row">
+    @can('wages')
     <div class="col-md-6">
         <!-- Pending Payments -->
         <div class="card card-warning shadow-sm">
@@ -152,6 +207,7 @@
             </div>
         </div>
     </div>
+    @endcan
     
     <div class="col-md-6">
         <!-- Recent Activities -->
@@ -160,26 +216,28 @@
                 <h3 class="card-title"><i class="fas fa-history mr-1"></i> Recent Activities</h3>
             </div>
             <div class="card-body p-0">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th>Activity</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($recent_activities ?? [] as $activity)
-                        <tr>
-                            <td>{{ $activity->description }}</td>
-                            <td>{{ $activity->created_at->diffForHumans() }}</td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="2" class="text-center">No recent activities found.</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($recent_activities ?? [] as $activity)
+                            <tr>
+                                <td>{{ $activity->description }}</td>
+                                <td>{{ $activity->created_at->diffForHumans() }}</td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="2" class="text-center">No recent activities found.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

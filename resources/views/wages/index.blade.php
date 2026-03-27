@@ -13,41 +13,43 @@
         </div>
     </div>
     <div class="card-body">
-        <table id="wages-table" class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>Labour Name</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($wages as $wage)
-                <tr>
-                    <td>{{ $wage->labour->name }}</td>
-                    <td>₹ {{ number_format($wage->amount, 2) }}</td>
-                    <td>{{ date('d M Y', strtotime($wage->payment_date)) }}</td>
-                    <td>
-                        <span class="badge badge-{{ $wage->payment_status == 'Paid' ? 'success' : 'warning' }}">
-                            {{ $wage->payment_status }}
-                        </span>
-                    </td>
-                    <td>
-                        <a href="{{ route('wages.edit', $wage->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
-                        @if(Auth::user()->isAdmin())
-                        <form action="{{ route('wages.destroy', $wage->id) }}" method="POST" style="display:inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this payment record?')"><i class="fas fa-trash"></i></button>
-                        </form>
-                        @endif
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="wages-table" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Labour Name</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($wages as $wage)
+                    <tr>
+                        <td>{{ $wage->labour->name }}</td>
+                        <td>₹ {{ number_format($wage->amount, 2) }}</td>
+                        <td>{{ date('d M Y', strtotime($wage->payment_date)) }}</td>
+                        <td>
+                            <span class="badge badge-{{ $wage->payment_status == 'Paid' ? 'success' : 'warning' }}">
+                                {{ $wage->payment_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ route('wages.edit', $wage->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
+                            @if(Auth::user()->isAdmin())
+                            <form action="{{ route('wages.destroy', $wage->id) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this payment record?')"><i class="fas fa-trash"></i></button>
+                            </form>
+                            @endif
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

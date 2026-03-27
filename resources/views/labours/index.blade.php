@@ -13,56 +13,58 @@
         </div>
     </div>
     <div class="card-body">
-        <table id="labours-table" class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>Photo</th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th>Site / Project</th>
-                    <th>Wage / Day</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($labours as $labour)
-                <tr>
-                    <td>
-                        @if($labour->profile_photo)
-                            <img src="{{ $labour->profile_photo }}" alt="Photo" class="img-circle elevation-2" style="width: 40px; height: 40px; object-fit: cover;">
-                        @else
-                            <img src="https://ui-avatars.com/api/?name={{ urlencode($labour->name) }}&color=7F9CF5&background=EBF4FF" alt="Photo" class="img-circle elevation-2" style="width: 40px; height: 40px;">
-                        @endif
-                    </td>
-                    <td>{{ $labour->name }}</td>
-                    <td>
-                        <span class="badge badge-primary">{{ $labour->category->name ?? 'N/A' }}</span>
-                    </td>
-                    <td>
-                        @if($labour->project)
-                            <span class="badge badge-info">{{ $labour->project->name }}</span>
-                        @else
-                            <span class="text-muted">No Site Linked</span>
-                        @endif
-                    </td>
-                    <td>₹ {{ number_format($labour->per_day_salary, 2) }}</td>
-                    <td>{{ $labour->phone }}</td>
-                    <td>
-                        <a href="{{ route('labours.show', $labour->id) }}" class="btn btn-info btn-xs"><i class="fas fa-eye"></i></a>
-                        <a href="{{ route('labours.edit', $labour->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
-                        @if(Auth::user()->isAdmin())
-                        <form action="{{ route('labours.destroy', $labour->id) }}" method="POST" style="display:inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this labour?')"><i class="fas fa-trash"></i></button>
-                        </form>
-                        @endif
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="labours-table" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Site / Project</th>
+                        <th>Wage / Day</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($labours as $labour)
+                    <tr>
+                        <td>
+                            @if($labour->profile_photo)
+                                <img src="{{ $labour->profile_photo }}" alt="Photo" class="img-circle elevation-2" style="width: 40px; height: 40px; object-fit: cover;">
+                            @else
+                                <img src="https://ui-avatars.com/api/?name={{ urlencode($labour->name) }}&color=7F9CF5&background=EBF4FF" alt="Photo" class="img-circle elevation-2" style="width: 40px; height: 40px;">
+                            @endif
+                        </td>
+                        <td>{{ $labour->name }}</td>
+                        <td>
+                            <span class="badge badge-primary">{{ $labour->category->name ?? 'N/A' }}</span>
+                        </td>
+                        <td>
+                            @if($labour->project)
+                                <span class="badge badge-info">{{ $labour->project->name }}</span>
+                            @else
+                                <span class="text-muted">No Site Linked</span>
+                            @endif
+                        </td>
+                        <td>₹ {{ number_format($labour->per_day_salary, 2) }}</td>
+                        <td>{{ $labour->phone }}</td>
+                        <td>
+                            <a href="{{ route('labours.show', $labour->id) }}" class="btn btn-info btn-xs"><i class="fas fa-eye"></i></a>
+                            <a href="{{ route('labours.edit', $labour->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i></a>
+                            @if(Auth::user()->isAdmin())
+                            <form action="{{ route('labours.destroy', $labour->id) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this labour?')"><i class="fas fa-trash"></i></button>
+                            </form>
+                            @endif
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

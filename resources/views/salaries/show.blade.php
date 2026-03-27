@@ -68,7 +68,7 @@
                         </tr>
                     </tbody>
                     <tfoot>
-                        <tr class="h4 bg-light">
+                        <tr class="h5 bg-light">
                             <th>Net Payable Amount</th>
                             <th></th>
                             <th class="text-right text-success">₹ {{ number_format($netSalary, 2) }}</th>

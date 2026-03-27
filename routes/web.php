@@ -14,6 +14,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ThemeController;
+use App\Http\Controllers\BillController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -60,6 +61,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/expenses/export', [ExpenseController::class , 'export'])->name('expenses.export');
     Route::resource('expenses', ExpenseController::class);
 
+    // Bills
+    Route::resource('bills', BillController::class);
+
     // User Management (Admin only)
     Route::middleware(['role:admin'])->group(function () {
             Route::patch('/users/{user}/toggle-status', [UserController::class , 'toggleStatus'])->name('users.toggle_status');
@@ -68,5 +72,10 @@ Route::middleware(['auth'])->group(function () {
             // Theme Settings
             Route::get('/theme-settings', [ThemeController::class , 'index'])->name('theme.index');
             Route::post('/theme-settings', [ThemeController::class , 'update'])->name('theme.update');
+
+            // Permission Management
+            Route::get('/permissions', [\App\Http\Controllers\RolePermissionController::class, 'index'])->name('permissions.index');
+            Route::get('/permissions/{role}/edit', [\App\Http\Controllers\RolePermissionController::class, 'edit'])->name('permissions.edit');
+            Route::put('/permissions/{role}', [\App\Http\Controllers\RolePermissionController::class, 'update'])->name('permissions.update');
         }
         );    });

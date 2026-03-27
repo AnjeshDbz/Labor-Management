@@ -14,30 +14,32 @@
         </div>
     </div>
     <div class="card-body">
-        <table class="table table-bordered table-striped datatable">
-            <thead>
-                <tr>
-                    <th>Labour Name</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($wages as $wage)
-                <tr>
-                    <td>{{ $wage->labour->name }}</td>
-                    <td>₹ {{ number_format($wage->amount, 2) }}</td>
-                    <td>{{ date('d-m-Y', strtotime($wage->payment_date)) }}</td>
-                    <td>
-                        <span class="badge badge-{{ $wage->payment_status == 'Paid' ? 'success' : 'warning' }}">
-                            {{ $wage->payment_status }}
-                        </span>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped datatable">
+                <thead>
+                    <tr>
+                        <th>Labour Name</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($wages as $wage)
+                    <tr>
+                        <td>{{ $wage->labour->name }}</td>
+                        <td>₹ {{ number_format($wage->amount, 2) }}</td>
+                        <td>{{ date('d-m-Y', strtotime($wage->payment_date)) }}</td>
+                        <td>
+                            <span class="badge badge-{{ $wage->payment_status == 'Paid' ? 'success' : 'warning' }}">
+                                {{ $wage->payment_status }}
+                            </span>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection
@@ -51,7 +53,9 @@
 <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap4.min.js"></script>
 <script>
     $(document).ready(function() {
-        $('.datatable').DataTable();
+        $('.datatable').DataTable({
+            responsive: true
+        });
     });
 </script>
 @endsection

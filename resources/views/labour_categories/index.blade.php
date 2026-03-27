@@ -13,33 +13,35 @@
         </div>
     </div>
     <div class="card-body">
-        <table id="categories-table" class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Workers Count</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($categories as $category)
-                <tr>
-                    <td>{{ $category->id }}</td>
-                    <td>{{ $category->name }}</td>
-                    <td><span class="badge badge-info">{{ $category->labours_count }}</span></td>
-                    <td>
-                        <a href="{{ route('labour-categories.edit', $category->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i> Edit</a>
-                        <form action="{{ route('labour-categories.destroy', $category->id) }}" method="POST" style="display:inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this category?')"><i class="fas fa-trash"></i> Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="categories-table" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Workers Count</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($categories as $category)
+                    <tr>
+                        <td>{{ $category->id }}</td>
+                        <td>{{ $category->name }}</td>
+                        <td><span class="badge badge-info">{{ $category->labours_count }}</span></td>
+                        <td>
+                            <a href="{{ route('labour-categories.edit', $category->id) }}" class="btn btn-warning btn-xs"><i class="fas fa-edit"></i> Edit</a>
+                            <form action="{{ route('labour-categories.destroy', $category->id) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure you want to delete this category?')"><i class="fas fa-trash"></i> Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
         <div class="mt-3">
             {{ $categories->links() }}
         </div>

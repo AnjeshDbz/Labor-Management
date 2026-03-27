@@ -43,6 +43,8 @@
         }
     </style>
     @yield('styles')
+    <!-- DataTables Responsive -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.bootstrap4.min.css">
 </head>
 <body class="hold-transition sidebar-mini layout-fixed {{ $theme->layout_mode == 'dark' ? 'dark-mode' : '' }}">
 <div class="wrapper">
@@ -87,99 +89,137 @@
             <!-- Sidebar Menu -->
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                    @if(Auth::user()->isAdmin())
+
+                    @can('dashboard')
                     <li class="nav-item">
                         <a href="{{ route('dashboard') }}" class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-tachometer-alt"></i>
                             <p>Dashboard</p>
                         </a>
                     </li>
-                    @endif
+                    @endcan
 
-                    @if(Auth::user()->isAdmin())
+                    @can('projects')
                     <li class="nav-item">
                         <a href="{{ route('projects.index') }}" class="nav-link {{ request()->is('projects*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-building"></i>
                             <p>Projects / Sites</p>
                         </a>
                     </li>
-                    
+                    @endcan
+
+                    @can('labour-categories')
                     <li class="nav-item">
                         <a href="{{ route('labour-categories.index') }}" class="nav-link {{ request()->is('labour-categories*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-th-list"></i>
                             <p>Labour Categories</p>
                         </a>
                     </li>
+                    @endcan
 
+                    @can('labours')
                     <li class="nav-item">
                         <a href="{{ route('labours.index') }}" class="nav-link {{ request()->is('labours*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-hard-hat"></i>
                             <p>Labours</p>
                         </a>
                     </li>
-                    @endif
+                    @endcan
 
+                    @can('attendance')
                     <li class="nav-item">
                         <a href="{{ route('attendance.index') }}" class="nav-link {{ request()->is('attendance*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-clipboard-check"></i>
                             <p>Attendance</p>
                         </a>
                     </li>
+                    @endcan
 
-                    @if(Auth::user()->isAdmin())
+                    @can('wages')
                     <li class="nav-item">
                         <a href="{{ route('wages.index') }}" class="nav-link {{ request()->is('wages*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-money-bill-wave"></i>
                             <p>Wages</p>
                         </a>
                     </li>
+                    @endcan
 
+                    @can('advances')
                     <li class="nav-item">
                         <a href="{{ route('advances.index') }}" class="nav-link {{ request()->is('advances*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-hand-holding-usd"></i>
                             <p>Advances</p>
                         </a>
                     </li>
+                    @endcan
 
+                    @can('salaries')
                     <li class="nav-item">
                         <a href="{{ route('salaries.index') }}" class="nav-link {{ request()->is('salaries*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-calculator"></i>
                             <p>Salaries / Payroll</p>
                         </a>
                     </li>
-                    @endif
+                    @endcan
 
+                    @can('expenses')
                     <li class="nav-item">
                         <a href="{{ route('expenses.index') }}" class="nav-link {{ request()->is('expenses*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-wallet"></i>
                             <p>Expenses (Site Based)</p>
                         </a>
                     </li>
+                    @endcan
 
-                    @if(Auth::user()->isAdmin())
+                    @can('bills')
+                    <li class="nav-item">
+                        <a href="{{ route('bills.index') }}" class="nav-link {{ request()->is('bills*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-file-invoice"></i>
+                            <p>Bill Records</p>
+                        </a>
+                    </li>
+                    @endcan
+
+                    @can('reports')
                     <li class="nav-item">
                         <a href="{{ route('reports.index') }}" class="nav-link {{ request()->is('reports*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-file-alt"></i>
                             <p>Reports</p>
                         </a>
                     </li>
-                    @endif
+                    @endcan
 
-                    @if(Auth::user()->isAdmin())
+                    @canany(['users', 'theme-settings'])
                     <li class="nav-header">ADMINISTRATION</li>
+                    @endcanany
+
+                    @can('users')
                     <li class="nav-item">
                         <a href="{{ route('users.index') }}" class="nav-link {{ request()->is('users*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-users"></i>
                             <p>User Management</p>
                         </a>
                     </li>
+                    @endcan
+
+                    @if(Auth::user()->isAdmin())
+                    <li class="nav-item">
+                        <a href="{{ route('permissions.index') }}" class="nav-link {{ request()->is('permissions*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-user-shield"></i>
+                            <p>Role Permissions</p>
+                        </a>
+                    </li>
+                    @endif
+
+                    @can('theme-settings')
                     <li class="nav-item">
                         <a href="{{ route('theme.index') }}" class="nav-link {{ request()->is('theme-settings*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-palette"></i>
                             <p>Theme Settings</p>
                         </a>
                     </li>
-                    @endif
+                    @endcan
+
                 </ul>
             </nav>
             <!-- /.sidebar-menu -->
@@ -235,6 +275,9 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 <!-- AdminLTE App -->
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<!-- DataTables Responsive -->
+<script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.4.1/js/responsive.bootstrap4.min.js"></script>
 <!-- overlayScrollbars -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.1/js/jquery.overlayScrollbars.min.js"></script>
 
